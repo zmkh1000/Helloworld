@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>Studentlist.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #0033b3;}
+.s1 { color: #080808;}
+.s2 { color: #067d17;}
+.s3 { color: #1750eb;}
+.s4 { color: #8c8c8c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#ffffff">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#c0c0c0" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Studentlist.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java.io.*;</span>
+<span class="s0">import </span><span class="s1">java.util.ArrayList;</span>
+
+<span class="s0">public class </span><span class="s1">Studentlist {</span>
+    <span class="s0">public static void </span><span class="s1">main(String[] args) </span><span class="s0">throws </span><span class="s1">IOException {</span>
+        <span class="s1">FileReader fil = </span><span class="s0">new </span><span class="s1">FileReader(</span><span class="s2">&quot;src//Studentlist.txt&quot;</span><span class="s1">);</span>
+        <span class="s1">BufferedReader ind = </span><span class="s0">new </span><span class="s1">BufferedReader(fil);</span>
+        <span class="s1">ArrayList&lt;String&gt; list=</span><span class="s0">new </span><span class="s1">ArrayList&lt;&gt;();</span>
+
+        <span class="s1">String linje = ind.readLine();</span>
+        <span class="s0">while </span><span class="s1">(linje != </span><span class="s0">null</span><span class="s1">)</span>
+        <span class="s1">{</span>
+            <span class="s1">String[] bidder = linje.split(</span><span class="s2">&quot;;&quot;</span><span class="s1">);</span>
+            <span class="s1">String efternavn=bidder[</span><span class="s3">2</span><span class="s1">];</span>
+            <span class="s1">list.add(efternavn);</span>
+            <span class="s1">linje = ind.readLine();</span>
+        <span class="s1">}</span>
+        <span class="s1">ind.close();</span>
+        <span class="s1">list.sort(</span><span class="s0">null</span><span class="s1">);</span>
+        <span class="s1">System.out.println(list);</span>
+        <span class="s0">for </span><span class="s1">(String s:list) {</span>
+            <span class="s1">System.out.println(s);</span>
+        <span class="s1">}</span>
+        <span class="s1">save(list);</span>
+        <span class="s1">} </span><span class="s4">//main()</span>
+    <span class="s0">static void </span><span class="s1">save(ArrayList&lt;String&gt; l) </span><span class="s0">throws </span><span class="s1">IOException {</span>
+        <span class="s1">FileWriter fil = </span><span class="s0">new </span><span class="s1">FileWriter(</span><span class="s2">&quot;src//StudentlistSorted.txt&quot;</span><span class="s1">);</span>
+        <span class="s1">PrintWriter ud = </span><span class="s0">new </span><span class="s1">PrintWriter(fil);</span>
+        <span class="s0">for </span><span class="s1">(String s:l) {</span>
+            <span class="s1">ud.println(s);</span>
+        <span class="s1">}</span>
+        <span class="s1">ud.close();</span>
+    <span class="s1">}</span>
+    <span class="s1">}</span>
+</pre>
+</body>
+</html>

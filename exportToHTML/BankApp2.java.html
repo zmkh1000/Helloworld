@@ -1,0 +1,112 @@
+<html>
+<head>
+<title>BankApp2.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #0033b3;}
+.s1 { color: #080808;}
+.s2 { color: #067d17;}
+.s3 { color: #1750eb;}
+.s4 { color: #8c8c8c; font-style: italic;}
+.s5 { color: #0037a6;}
+</style>
+</head>
+<body bgcolor="#ffffff">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#c0c0c0" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+BankApp2.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java.sql.SQLOutput;</span>
+<span class="s0">import </span><span class="s1">java.time.LocalDate;</span>
+<span class="s0">import </span><span class="s1">java.util.ArrayList;</span>
+
+<span class="s0">public class </span><span class="s1">BankApp2 {</span>
+    <span class="s0">public static void </span><span class="s1">main(String[] args) {</span>
+        <span class="s1">System.out.println(</span><span class="s2">&quot;Velkommen til BankApp2&quot;</span><span class="s1">);</span>
+        <span class="s1">Account a1;</span>
+        <span class="s1">a1 = </span><span class="s0">new </span><span class="s1">Account(</span><span class="s2">&quot;Joe Pass&quot;</span><span class="s1">, </span><span class="s3">1.5</span><span class="s1">);</span>
+        <span class="s1">Account a2 = </span><span class="s0">new </span><span class="s1">Account(</span><span class="s2">&quot;Brian May&quot;</span><span class="s1">, </span><span class="s3">1.5</span><span class="s1">);</span>
+        <span class="s1">Account a3 = </span><span class="s0">new </span><span class="s1">Account(</span><span class="s2">&quot;Jimmy H&quot;</span><span class="s1">, </span><span class="s3">2</span><span class="s1">);</span>
+        <span class="s1">a1.deposit(</span><span class="s3">50</span><span class="s1">);</span>
+        <span class="s1">a2.deposit(</span><span class="s3">100</span><span class="s1">);</span>
+        <span class="s1">a2.withdraw(</span><span class="s3">500</span><span class="s1">);</span>
+        <span class="s1">a1.deposit(</span><span class="s3">1000</span><span class="s1">);</span>
+        <span class="s4">// a1.balance=100000;</span>
+        <span class="s4">// a1.owner=&quot;Bjørn&quot;;</span>
+        <span class="s1">a1.anualInterest();</span>
+        <span class="s1">a2.anualInterest();</span>
+       <span class="s4">// System.out.println(a1);</span>
+        <span class="s4">//System.out.println(a2);</span>
+        <span class="s4">//System.out.println(a3);</span>
+        <span class="s1">a1.printTransactions();</span>
+        <span class="s1">a2.printTransactions();</span>
+        <span class="s1">a3.printTransactions();</span>
+    <span class="s1">}</span>
+<span class="s1">} </span><span class="s4">// class BankApp2</span>
+
+<span class="s0">class </span><span class="s1">Account {</span>
+    <span class="s0">protected int </span><span class="s1">accountNo;</span>
+    <span class="s0">protected </span><span class="s1">String owner;</span>
+    <span class="s0">protected double </span><span class="s1">balance;</span>
+    <span class="s0">protected double </span><span class="s1">interestRate; </span><span class="s4">//rente i %</span>
+    <span class="s0">protected </span><span class="s1">ArrayList&lt;Transaction&gt; transactions=</span><span class="s0">new </span><span class="s1">ArrayList&lt;&gt;();</span>
+    <span class="s0">static private int </span><span class="s1">no0fAccount=</span><span class="s3">0</span><span class="s1">;</span>
+
+    <span class="s0">public </span><span class="s1">Account(String ow, </span><span class="s0">double </span><span class="s1">ir) {</span>
+        <span class="s1">no0fAccount++;</span>
+        <span class="s1">accountNo=no0fAccount;</span>
+        <span class="s1">owner = ow;</span>
+        <span class="s1">balance =</span><span class="s3">0</span><span class="s1">;</span>
+        <span class="s1">interestRate = ir;</span>
+    <span class="s1">}</span>
+    <span class="s0">public static int  </span><span class="s1">getNo0fAccount() {</span>
+        <span class="s0">return </span><span class="s1">no0fAccount;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">public void </span><span class="s1">deposit(</span><span class="s0">double </span><span class="s1">amount) {</span>
+        <span class="s1">balance =balance+ amount;</span>
+        <span class="s1">Transaction t=</span><span class="s0">new </span><span class="s1">Transaction(</span><span class="s2">&quot;Indsat&quot;</span><span class="s1">,amount,balance);</span>
+        <span class="s1">transactions.add(t);</span>
+    <span class="s1">}</span>
+    <span class="s0">public void </span><span class="s1">withdraw(</span><span class="s0">double </span><span class="s1">amount) {</span>
+        <span class="s1">balance =balance-amount;</span>
+        <span class="s1">transactions.add(</span><span class="s0">new </span><span class="s1">Transaction(</span><span class="s2">&quot;Hævet&quot;</span><span class="s1">,amount,balance));</span>
+    <span class="s1">}</span>
+    <span class="s0">public void </span><span class="s1">anualInterest() {</span>
+        <span class="s0">double </span><span class="s1">interest = (balance * interestRate) / </span><span class="s3">100</span><span class="s1">;</span>
+        <span class="s1">balance = balance + interest;</span>
+        <span class="s1">transactions.add(</span><span class="s0">new </span><span class="s1">Transaction(</span><span class="s2">&quot;Renter&quot;</span><span class="s1">,interest,balance));</span>
+    <span class="s1">}</span>
+
+    <span class="s0">public void </span><span class="s1">printTransactions() {</span>
+        <span class="s1">System.out.println(toString());</span>
+        <span class="s1">System.out.println(</span><span class="s2">&quot;Tekst</span><span class="s5">\t</span><span class="s2">Dato</span><span class="s5">\t</span><span class="s2">Beløb</span><span class="s5">\t</span><span class="s2">Saldo&quot;</span><span class="s1">);</span>
+        <span class="s0">for </span><span class="s1">(Transaction t : transactions) {</span>
+            <span class="s1">System.out.println(t);</span>
+        <span class="s1">}</span>
+        <span class="s1">System.out.println();</span>
+    <span class="s1">}</span>
+    <span class="s0">public </span><span class="s1">String toString() {</span>
+        <span class="s0">return</span><span class="s2">&quot;Konto: &quot;</span><span class="s1">+accountNo+</span><span class="s2">&quot;</span><span class="s5">\t</span><span class="s2">&quot;</span><span class="s1">+owner+</span><span class="s2">&quot;</span><span class="s5">\t</span><span class="s2">&quot;</span><span class="s1">+balance;</span>
+    <span class="s1">}</span>
+<span class="s1">} </span><span class="s4">// class Account</span>
+
+<span class="s0">class </span><span class="s1">Transaction {</span>
+    <span class="s1">String text;</span>
+    <span class="s1">LocalDate date;</span>
+    <span class="s0">double </span><span class="s1">amount;</span>
+    <span class="s0">double </span><span class="s1">newBalance;</span>
+
+    <span class="s1">Transaction(String text, </span><span class="s0">double </span><span class="s1">amount, </span><span class="s0">double </span><span class="s1">newBalance) {</span>
+        <span class="s0">this</span><span class="s1">.text = text;</span>
+        <span class="s1">date=LocalDate.now();</span>
+        <span class="s0">this</span><span class="s1">.amount = amount;</span>
+        <span class="s0">this</span><span class="s1">.newBalance = newBalance;</span>
+    <span class="s1">}</span>
+    <span class="s0">public </span><span class="s1">String toString() {</span>
+        <span class="s0">return </span><span class="s1">text+</span><span class="s2">&quot;</span><span class="s5">\t</span><span class="s2">&quot;</span><span class="s1">+date+</span><span class="s2">&quot;</span><span class="s5">\t</span><span class="s2">&quot;</span><span class="s1">+amount+</span><span class="s2">&quot;</span><span class="s5">\t</span><span class="s2">&quot;</span><span class="s1">+newBalance;</span>
+    <span class="s1">}</span>
+<span class="s1">} </span><span class="s4">// class Transaction</span></pre>
+</body>
+</html>

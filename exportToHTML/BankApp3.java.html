@@ -1,0 +1,80 @@
+<html>
+<head>
+<title>BankApp3.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #0033b3;}
+.s1 { color: #080808;}
+.s2 { color: #067d17;}
+.s3 { color: #1750eb;}
+.s4 { color: #8c8c8c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#ffffff">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#c0c0c0" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+BankApp3.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java.time.LocalDate;</span>
+<span class="s0">import </span><span class="s1">java.util.ArrayList;</span>
+
+<span class="s0">public class </span><span class="s1">BankApp3 {</span>
+    <span class="s0">public static void </span><span class="s1">main(String[] args) {</span>
+        <span class="s1">Account a1=</span><span class="s0">new </span><span class="s1">Indlaan(</span><span class="s2">&quot;Jill&quot;</span><span class="s1">, </span><span class="s3">2.5</span><span class="s1">);</span>
+        <span class="s1">a1.deposit(</span><span class="s3">100</span><span class="s1">);</span>
+        <span class="s1">a1.withdraw(</span><span class="s3">50</span><span class="s1">);</span>
+        <span class="s1">a1.withdraw(</span><span class="s3">100</span><span class="s1">);</span>
+
+
+        <span class="s1">Account a2=</span><span class="s0">new </span><span class="s1">Hojrente(</span><span class="s2">&quot;Per&quot;</span><span class="s1">, </span><span class="s3">8</span><span class="s1">, </span><span class="s3">1000</span><span class="s1">, LocalDate.of(</span><span class="s3">2026</span><span class="s1">,</span><span class="s3">1</span><span class="s1">,</span><span class="s3">1</span><span class="s1">));</span>
+        <span class="s1">a2.deposit(</span><span class="s3">100</span><span class="s1">);</span>
+        <span class="s1">a2.withdraw(</span><span class="s3">500</span><span class="s1">);</span>
+
+        <span class="s1">ArrayList&lt;Account&gt; list=</span><span class="s0">new </span><span class="s1">ArrayList&lt;&gt;();</span>
+        <span class="s1">list.add(a1);</span>
+        <span class="s1">list.add(a2);</span>
+        <span class="s0">for</span><span class="s1">(Account a:list){</span>
+            <span class="s1">a.deposit(</span><span class="s3">100</span><span class="s1">);</span>
+            <span class="s1">a.anualInterest();</span>
+            <span class="s1">a.printTransactions();</span>
+        <span class="s1">}</span>
+
+    <span class="s1">}</span>
+<span class="s1">}</span>
+<span class="s0">class </span><span class="s1">Indlaan </span><span class="s0">extends </span><span class="s1">Account {</span>
+    <span class="s1">Indlaan(String ow, </span><span class="s0">double </span><span class="s1">ir) {</span>
+        <span class="s0">super</span><span class="s1">(ow,ir);</span>
+    <span class="s1">}</span>
+
+    <span class="s0">public void </span><span class="s1">withdraw(</span><span class="s0">double </span><span class="s1">amount) {</span>
+        <span class="s0">if </span><span class="s1">(amount &gt; balance) {</span>
+            <span class="s1">System.out.println(</span><span class="s2">&quot;Der er ikke penge nok på kontoen. Saldo=&quot; </span><span class="s1">+ balance);</span>
+        <span class="s1">}</span><span class="s0">else</span><span class="s1">{</span>
+            <span class="s0">super</span><span class="s1">.withdraw(amount);</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">} </span><span class="s4">// class Indlaan</span>
+
+<span class="s0">class </span><span class="s1">Hojrente </span><span class="s0">extends </span><span class="s1">Account {</span>
+    <span class="s1">LocalDate releaseDate;</span>
+
+    <span class="s1">Hojrente(String ow, </span><span class="s0">double </span><span class="s1">ir, </span><span class="s0">double </span><span class="s1">amount, LocalDate date) {</span>
+        <span class="s0">super</span><span class="s1">(ow,ir);</span>
+        <span class="s1">releaseDate = date;</span>
+        <span class="s0">super</span><span class="s1">.deposit(amount);</span>
+    <span class="s1">}</span>
+    <span class="s0">public void </span><span class="s1">deposit(</span><span class="s0">double </span><span class="s1">amount) {</span>
+        <span class="s1">System.out.println(</span><span class="s2">&quot;Du kan ikke sætte penge ind på denne konto&quot;</span><span class="s1">);</span>
+    <span class="s1">}</span>
+    <span class="s0">public void </span><span class="s1">withdraw(</span><span class="s0">double </span><span class="s1">amount) {</span>
+        <span class="s1">LocalDate today=LocalDate.now();</span>
+        <span class="s0">if </span><span class="s1">(today.isBefore(releaseDate)) {</span>
+            <span class="s1">System.out.println(</span><span class="s2">&quot;Saldoen er bundet frem til&quot; </span><span class="s1">+ releaseDate);</span>
+        <span class="s1">}</span><span class="s0">else</span><span class="s1">{</span>
+            <span class="s0">super</span><span class="s1">.withdraw(amount);</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">}</span></pre>
+</body>
+</html>
